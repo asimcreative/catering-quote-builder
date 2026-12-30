@@ -1,0 +1,30 @@
+# Catering Quote Builder
+
+> Catering Quote Builder is a free, open-source catering quote maker that works out the price of an event from dishes priced per guest, the guest count, service charges and extras, then gives a clean quote to print or share. It runs in the browser with sample data, so you can try every screen without creating an account.
+
+- [Live demo](https://asimcreative.github.io/catering-quote-builder/)
+- [Quotes](https://asimcreative.github.io/catering-quote-builder/demo/#/quotes): Every quote with its status, what is waiting for the client, booked events coming up and advances still due.
+- [Quote builder](https://asimcreative.github.io/catering-quote-builder/demo/#/builder?id=q1046): Client and event details, dishes priced per guest, service charges, extras, discount and advance, with the total updating as you go.
+- [Client view](https://asimcreative.github.io/catering-quote-builder/demo/#/view?id=q1046): The quote as the client sees it on a phone, with Accept and Ask for changes, and a clean printable layout.
+- [Menu and rates](https://asimcreative.github.io/catering-quote-builder/demo/#/rates): The rate card: dishes and their per guest price, service charges, extras, tax and advance settings and the terms printed on every quote.
+- [Demo video](https://asimcreative.github.io/catering-quote-builder/docs/demo.mp4)
+- [Source code](https://github.com/asimcreative/catering-quote-builder)
+
+## Features
+
+- Per guest menu pricing: Tap dishes to add them; the menu price per guest and the food total for the guest count update at once.
+- Service charges that scale: Charges can be per guest, per event or one for every so many guests, such as one waiter for every 25 guests.
+- Extras with quantity: Add a live BBQ counter, a tea stall or takeaway boxes with a quantity, or per guest extras like a juice counter.
+- Discount, tax and advance: Take off a discount, add your own tax rate and set the advance percent; the balance for the event day is worked out for you.
+- Printable quote: A clean quote with the menu, every charge, the total, the advance and your terms, ready to print or save as PDF.
+- Client accepts on the phone: The client view shows the quote on a phone with Accept and Ask for changes, and the answer reaches the staff screens.
+- Quote list by status: Draft, sent, changes asked, accepted, declined and expired, with search, filters and sorting by date or total.
+- Advance received: Record the advance as cash or bank transfer, see the balance due and see booked events still waiting for an advance.
+- Prices stay fixed: A quote keeps the prices it was made with, so changing the rate card does not change quotes already sent.
+- Activity on each quote: Each quote shows when it was made, sent, answered and when the advance came in.
+- Your own rate card: Add and edit dishes, charges and extras, and set the currency, tax, advance, valid days and terms in Settings.
+- Live sync: Screens open in the same browser update each other within a second, with no server.
+
+## Limits
+
+This is a demo with no server, so data lives in one browser: a quote link opened on the client's own phone does not reach your laptop. A real setup needs a small server and database for that. There are no staff accounts, so anyone with the link can open every screen. It does not take online payments; Advance received only records cash or a bank transfer you have received. It does not send WhatsApp messages or emails, plan kitchen quantities or track stock. Tax is a simple percent rate that you enter; the demo does not know local tax rules and is not tax or financial advice.

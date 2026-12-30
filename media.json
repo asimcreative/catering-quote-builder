@@ -1,0 +1,321 @@
+{
+  "shots": [
+    {
+      "file": "1-quotes.png",
+      "caption": "Every quote and its status in one list, with booked events coming up",
+      "device": "desktop",
+      "path": "demo/#/quotes",
+      "steps": []
+    },
+    {
+      "file": "2-builder.png",
+      "caption": "Build the quote from dishes priced per guest; the total updates as you go",
+      "device": "desktop",
+      "path": "demo/#/builder?id=q1046",
+      "steps": [
+        {
+          "eval": "window.scrollTo(0, document.querySelector('#sec-menu').offsetTop - 90)"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "file": "3-charges.png",
+      "caption": "Service charges scale with the guest count, extras have a quantity",
+      "device": "desktop",
+      "path": "demo/#/builder?id=q1046",
+      "steps": [
+        {
+          "eval": "window.scrollTo(0, document.querySelector('#sec-charges').offsetTop - 90)"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "file": "4-client-phone.png",
+      "caption": "The client opens the quote on their phone and accepts it or asks for changes",
+      "device": "phone",
+      "path": "demo/#/view?id=q1046",
+      "steps": []
+    },
+    {
+      "file": "5-client-accepted.png",
+      "caption": "Once accepted, the client sees the advance that confirms the date",
+      "device": "phone",
+      "path": "demo/#/view?id=q1046",
+      "steps": [
+        {
+          "click": "#accept"
+        },
+        {
+          "click": "#confirm-accept"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        },
+        {
+          "wait": 3800
+        }
+      ]
+    },
+    {
+      "file": "6-print.png",
+      "caption": "A clean quote with the menu, every charge, the advance and your terms, ready to print",
+      "device": "desktop",
+      "path": "demo/#/view?id=q1043",
+      "steps": [
+        {
+          "eval": "window.scrollTo(0, document.querySelector('.doc-price').getBoundingClientRect().top + window.scrollY - 90)"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "file": "7-rates.png",
+      "caption": "Your rate card: dishes, service charges, extras and settings",
+      "device": "desktop",
+      "path": "demo/#/rates",
+      "steps": []
+    },
+    {
+      "file": "8-changes.png",
+      "caption": "When a client asks for changes, the message waits on the quote",
+      "device": "tablet",
+      "path": "demo/#/builder?id=q1044",
+      "steps": []
+    }
+  ],
+  "social": "4-client-phone.png",
+  "video": {
+    "title": "Catering Quote Builder",
+    "subtitle": "Price an event per guest, send the quote, see the client accept and record the advance.",
+    "scenes": [
+      {
+        "caption": "Every quote and its status",
+        "device": "desktop",
+        "path": "demo/#/quotes",
+        "lead": 700,
+        "steps": [
+          {
+            "wait": 600
+          },
+          {
+            "click": "[data-filter=\"accepted\"]",
+            "after": 1300
+          },
+          {
+            "click": "[data-filter=\"all\"]",
+            "after": 600
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "Start a quote for a new event",
+        "device": "desktop",
+        "path": "demo/#/builder",
+        "lead": 700,
+        "steps": [
+          {
+            "type": [
+              "#f-client",
+              "Nadia Rehman"
+            ],
+            "after": 400
+          },
+          {
+            "fill": [
+              "#f-phone",
+              "0300-0000021"
+            ],
+            "after": 300
+          },
+          {
+            "select": [
+              "#f-type",
+              "Walima"
+            ],
+            "after": 500
+          },
+          {
+            "fill": [
+              "#f-venue",
+              "Marquee, Gulberg"
+            ],
+            "after": 400
+          },
+          {
+            "fill": [
+              "#f-guests",
+              "250"
+            ],
+            "after": 800
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "Tap dishes, priced per guest",
+        "keep": true,
+        "lead": 600,
+        "steps": [
+          {
+            "eval": "window.scrollTo({ top: document.querySelector('#sec-menu').offsetTop - 90, behavior: 'smooth' })",
+            "after": 900
+          },
+          {
+            "click": "[data-dish=\"cqorma\"]",
+            "after": 600
+          },
+          {
+            "click": "[data-dish=\"cbiryani\"]",
+            "after": 600
+          },
+          {
+            "click": "[data-dish=\"tikka\"]",
+            "after": 600
+          },
+          {
+            "click": "[data-dish=\"naan\"]",
+            "after": 600
+          },
+          {
+            "click": "[data-dish=\"kheer\"]",
+            "after": 800
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "Service charges and extras add up",
+        "keep": true,
+        "lead": 600,
+        "steps": [
+          {
+            "eval": "window.scrollTo({ top: document.querySelector('#sec-charges').offsetTop - 90, behavior: 'smooth' })",
+            "after": 1000
+          },
+          {
+            "click": "[data-charge=\"furniture\"]",
+            "after": 900
+          },
+          {
+            "click": "[data-extra=\"bbq-live\"][data-step=\"1\"]",
+            "after": 900
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "The client's phone updates at once",
+        "panes": [
+          {
+            "id": "builder",
+            "device": "tablet",
+            "path": "demo/#/builder?id=q1049",
+            "label": "Quote builder"
+          },
+          {
+            "id": "client",
+            "device": "phone",
+            "path": "demo/#/view?id=q1049",
+            "label": "Client's phone"
+          }
+        ],
+        "lead": 700,
+        "steps": [
+          {
+            "frame": "builder",
+            "click": "[data-guests=\"10\"]",
+            "after": 1100
+          },
+          {
+            "frame": "builder",
+            "click": "[data-guests=\"10\"]",
+            "after": 1100
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "Send it, the client accepts",
+        "keep": true,
+        "lead": 600,
+        "steps": [
+          {
+            "frame": "builder",
+            "click": "#send-quote",
+            "after": 1300
+          },
+          {
+            "frame": "client",
+            "click": "#accept",
+            "after": 1000
+          },
+          {
+            "frame": "client",
+            "click": "#confirm-accept",
+            "after": 1500
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "Record the advance in cash",
+        "keep": true,
+        "lead": 600,
+        "steps": [
+          {
+            "frame": "builder",
+            "click": "#advance-btn",
+            "after": 1000
+          },
+          {
+            "frame": "builder",
+            "click": "#adv-cash",
+            "after": 1500
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "A clean quote, ready to print",
+        "device": "desktop",
+        "path": "demo/#/view?id=q1049",
+        "lead": 700,
+        "steps": [
+          {
+            "wait": 500
+          },
+          {
+            "scroll": 520,
+            "after": 1500
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "See what is booked and due",
+        "device": "desktop",
+        "path": "demo/#/quotes",
+        "lead": 700,
+        "steps": [
+          {
+            "wait": 600
+          },
+          {
+            "click": "[data-filter=\"accepted\"]",
+            "after": 1500
+          }
+        ],
+        "hold": 900
+      }
+    ]
+  }
+}
